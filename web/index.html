@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b1b">
+    <title>MacStack | Macro editor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">MACSTACK / USB MACRO BOARD</p>
+        <h1>Macro workspace</h1>
+        <p class="intro">Read, name, reorder, and edit the actions assigned to each button.</p>
+
+        <section class="connection-panel" aria-label="Board connection">
+          <div class="connection-copy">
+            <h2>Connect your board</h2>
+            <p>Use the board's USB OTG connection for macro editing. UART remains available for the serial monitor.</p>
+          </div>
+          <div class="connection-controls">
+            <div class="toolbar">
+              <button id="connect-button" class="button button-primary" type="button">
+                Connect board
+              </button>
+              <button id="refresh-button" class="button button-secondary" type="button" disabled>
+                Load macros
+              </button>
+              <button id="clear-all-button" class="button button-danger" type="button" disabled>
+                Remove all macros
+              </button>
+            </div>
+            <p class="connection-note">Use Chrome or Edge on localhost or HTTPS.</p>
+            <span id="connection-status" class="status" role="status" aria-live="polite">
+              Not connected
+            </span>
+          </div>
+        </section>
+      </header>
+
+      <p id="error-message" class="error" role="alert" hidden></p>
+
+      <section id="empty-state" class="empty-state" aria-live="polite">
+        <h2>No macros loaded yet</h2>
+        <p>Connect your board, then choose <strong>Load macros</strong>.</p>
+      </section>
+
+      <section id="macro-list" class="macro-list" aria-label="Macro buttons"></section>
+
+      <details id="raw-data" class="raw-data" hidden>
+        <summary>View response JSON</summary>
+        <pre id="raw-json"></pre>
+      </details>
+    </main>
+  </body>
+</html>
